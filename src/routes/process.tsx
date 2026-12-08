@@ -1,16 +1,23 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { PageHeader } from "@/components/sections/page-header";
 import { ProcessStep } from "@/components/sections/process-step";
 import { Icon } from "@/components/site/icon";
 import { processSteps } from "@/content/process";
 
-export const metadata = {
-  title: "Process",
-  description:
-    "How a mobile product gets built — understand, architect, build, validate, automate, ship.",
-  alternates: { canonical: "/process" },
-};
+import { pageHead } from "@/lib/seo";
 
-export default function ProcessPage() {
+export const Route = createFileRoute("/process")({
+  head: () =>
+    pageHead({
+      title: "Process",
+      description:
+        "How a mobile product gets built — understand, architect, build, validate, automate, ship.",
+      path: "/process",
+    }),
+  component: ProcessPage,
+});
+
+function ProcessPage() {
   return (
     <div className="flex w-full flex-col">
       <PageHeader

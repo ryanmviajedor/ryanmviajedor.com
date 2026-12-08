@@ -1,3 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { CaseStudyCard } from "@/components/sections/case-study-card";
 import { PageHeader } from "@/components/sections/page-header";
 import { PrincipleCard } from "@/components/sections/principle-card";
@@ -7,14 +8,20 @@ import { WorkPlaceholder } from "@/components/sections/work-placeholder";
 import { caseStudies } from "@/content/case-studies";
 import { principles } from "@/content/principles";
 
-export const metadata = {
-  title: "Work",
-  description:
-    "Selected mobile engineering work by Ryan Viajedor — production Flutter, Android and iOS delivery.",
-  alternates: { canonical: "/work" },
-};
+import { pageHead } from "@/lib/seo";
 
-export default function WorkPage() {
+export const Route = createFileRoute("/work/")({
+  head: () =>
+    pageHead({
+      title: "Work",
+      description:
+        "Selected mobile engineering work by Ryan Viajedor — production Flutter, Android and iOS delivery.",
+      path: "/work",
+    }),
+  component: WorkPage,
+});
+
+function WorkPage() {
   return (
     <div className="flex w-full flex-col">
       <PageHeader

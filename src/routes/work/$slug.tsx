@@ -1,45 +1,40 @@
-import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { notFound } from "next/navigation";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { Image } from "@/components/ui/image";
+import Link from "@/components/site/link";
 
 import { Icon } from "@/components/site/icon";
 import { Badge } from "@/components/ui/badge";
+import { pageHead } from "@/lib/seo";
 import {
-  detailedCaseStudies,
   getCaseStudy,
   hasDetail,
   type CaseStudy,
 } from "@/content/case-studies";
-
-type Params = { params: Promise<{ slug: string }> };
 
 /**
  * Only studies with narrative content get a page. An entry that is still just
  * a summary stays on the index — no thin detail page, and no link pointing at
  * one from the card.
  */
-export function generateStaticParams() {
-  return detailedCaseStudies.map((study) => ({ slug: study.slug }));
-}
+export const Route = createFileRoute("/work/$slug")({
+  loader: ({ params }) => {
+    const study = getCaseStudy(params.slug);
+    if (!study || !hasDetail(study)) throw notFound();
+    return study;
+  },
+  head: ({ loaderData: study }) =>
+    study
+      ? pageHead({
+          title: study.name,
+          description: study.tagline,
+          path: `/work/${study.slug}`,
+        })
+      : {},
+  component: CaseStudyPage,
+});
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
-  const { slug } = await params;
-  const study = getCaseStudy(slug);
-  if (!study || !hasDetail(study)) return {};
-
-  return {
-    title: study.name,
-    description: study.tagline,
-    alternates: { canonical: `/work/${study.slug}` },
-  };
-}
-
-export default async function CaseStudyPage({ params }: Params) {
-  const { slug } = await params;
-  const study = getCaseStudy(slug);
-
-  if (!study || !hasDetail(study)) notFound();
+function CaseStudyPage() {
+  const study: CaseStudy = Route.useLoaderData();
 
   return (
     <article className="flex w-full flex-col">
@@ -106,7 +101,6 @@ export default async function CaseStudyPage({ params }: Params) {
                     src={shot.src}
                     alt={shot.alt}
                     fill
-                    sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
                     className="object-cover"
                   />
                 </div>

@@ -1,3 +1,4 @@
+import { createFileRoute } from "@tanstack/react-router";
 import { AboutSection } from "@/components/sections/about-section";
 import { CtaBanner } from "@/components/sections/cta-banner";
 import { Hero } from "@/components/sections/hero";
@@ -8,15 +9,19 @@ import { SectionHeading } from "@/components/sections/section-heading";
 import { competencies } from "@/content/competencies";
 import { metrics } from "@/content/metrics";
 import { site } from "@/content/site";
+import { pageHead } from "@/lib/seo";
 
-export const metadata = {
-  title: `${site.name} — ${site.role} | Flutter, Android & iOS | Riyadh`,
-  description:
-    "Mobile Team Lead in Riyadh specializing in Flutter, Android, iOS, CI/CD, Fastlane, payments, APIs and production mobile app delivery.",
-  alternates: { canonical: "/" },
-};
+export const Route = createFileRoute("/")({
+  head: () =>
+    pageHead({
+      description:
+        "Mobile Team Lead in Riyadh specializing in Flutter, Android, iOS, CI/CD, Fastlane, payments, APIs and production mobile app delivery.",
+      path: "/",
+    }),
+  component: AboutPage,
+});
 
-export default function AboutPage() {
+function AboutPage() {
   return (
     <div className="flex w-full flex-col">
       <Hero />

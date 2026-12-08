@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/ui/image";
+import Link from "@/components/site/link";
 
 import { Icon } from "@/components/site/icon";
 import { Badge } from "@/components/ui/badge";
@@ -102,10 +102,9 @@ export function CaseStudyCard({
                         rel="noopener noreferrer"
                         className="inline-block rounded-lg transition-opacity hover:opacity-80"
                       >
-                        {/* Plain img: these are fixed-size vendor assets, and
-                            next/image would need dangerouslyAllowSVG for the
-                            Apple badge. Dimensions are set to avoid layout shift. */}
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        {/* Plain img: these are fixed-size vendor assets, and the
+                            SVG Apple badge would need special-casing in an image component.
+                            Dimensions are set to avoid layout shift. */}
                         <img
                           src={link.badge.src}
                           alt={link.label}
@@ -159,7 +158,6 @@ export function CaseStudyCard({
                 src={study.image.src}
                 alt={study.image.alt}
                 fill
-                sizes="(min-width: 1024px) 570px, 100vw"
                 className="object-cover"
                 priority={priority}
               />

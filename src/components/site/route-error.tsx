@@ -1,7 +1,6 @@
-"use client";
-
+import type { ErrorComponentProps } from "@tanstack/react-router";
 import { useEffect } from "react";
-import Link from "next/link";
+import Link from "@/components/site/link";
 
 import { Button } from "@/components/ui/button";
 
@@ -9,13 +8,7 @@ import { Button } from "@/components/ui/button";
  * Route-level error boundary. Deliberately shows no stack or message — the
  * visitor can't act on either, and it would leak internals.
  */
-export default function Error({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export function RouteError({ error, reset }: ErrorComponentProps) {
   useEffect(() => {
     console.error(error);
   }, [error]);
