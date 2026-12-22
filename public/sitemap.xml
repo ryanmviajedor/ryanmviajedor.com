@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://ryanmviajedor.com/</loc><changefreq>monthly</changefreq><priority>1</priority></url>
   <url><loc>https://ryanmviajedor.com/work</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://ryanmviajedor.com/work/inventory</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://ryanmviajedor.com/process</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://ryanmviajedor.com/contact</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
