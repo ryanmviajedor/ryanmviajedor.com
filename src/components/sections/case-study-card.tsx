@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
  * Case-study summary card.
  *
  * Every optional field degrades cleanly: no image renders a text-led card
- * rather than a placeholder graphic, and the "Read case study" link only
+ * rather than a placeholder graphic, and the "View project" link only
  * appears once the entry has narrative content behind it.
  */
 export function CaseStudyCard({
@@ -137,7 +137,7 @@ export function CaseStudyCard({
                 href={`/work/${study.slug}`}
                 className="inline-flex items-center gap-space-2xs self-start rounded-lg text-body-md font-medium text-text-charcoal transition-colors hover:text-amber-text"
               >
-                Read case study
+                View project
                 <Icon
                   name="arrow_forward"
                   className="text-[16px] transition-transform group-hover:translate-x-1"

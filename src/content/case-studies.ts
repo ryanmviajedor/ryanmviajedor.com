@@ -106,6 +106,62 @@ export const caseStudies: CaseStudy[] = [
      * The card also stays image-free until a genuine screenshot is added.
      */
   },
+  {
+    slug: "inventory",
+    name: "Aldrees Inventory Scanner",
+    tagline:
+      "Offline-first barcode scanner for physical asset counts across Aldrees warehouses.",
+    category: "Mobile Application",
+    role: "Mobile Team Lead",
+    platforms: ["Android", "iOS"],
+    technologies: [
+      "Flutter",
+      "Riverpod",
+      "Drift (SQLite)",
+      "REST APIs",
+      "Background sync",
+      "OIDC sign-in",
+      "Arabic / English",
+    ],
+    image: {
+      src: "/images/inventory-app.webp",
+      alt: "Key art for the Aldrees Inventory Scanner: three phones showing the sign-in screen, the side menu with a pending-scans badge, and the Asset Inventory home screen.",
+    },
+    problem:
+      "Warehouse staff count assets against a frozen stock document, scanning barcodes in places where the signal is poor or missing. The first version needed a live connection for every scan, so a dropped connection meant lost work, and each count was only as reliable as the network.",
+    solution:
+      "An internal Flutter app that stores every scan on the device first and uploads it afterwards. Counters pick a division and a freeze document, scan items with the camera, and see each item's status the moment it is scanned. Discrepancy and scanned-item reports can be exported as PDF. The interface works in English and Arabic.",
+    architecture:
+      "Feature-sliced Flutter with Riverpod for state. Scans land in a local Drift/SQLite database and move through a sync outbox: pending, in flight, acknowledged or failed. A sync engine uploads them in batches with backoff, from the scan screen and from a background task. Sign-in goes through the shared Aldrees identity package, with two-factor, so the app holds no login code of its own. A version gate checks for mandatory updates at launch.",
+    challenges: [
+      "Making a scan safe the instant it happens: stored locally, owned by the counter who made it, and never dropped when the network is.",
+      "Uploading in batches that can be retried without double-counting, with backoff when the server or network refuses.",
+      "Keeping counts correct when the same freeze number exists in more than one division.",
+      "Moving from a bespoke login to the company-wide identity sign-in without breaking devices already in the field.",
+    ],
+    screenshots: [
+      {
+        src: "/images/inventory-login.webp",
+        alt: "Aldrees Inventory sign-in screen with username and password fields and a language switch in the top corner.",
+      },
+      {
+        src: "/images/inventory-home.webp",
+        alt: "Home screen titled Asset Inventory with two large blue tiles: Inventory and Item Information Search.",
+      },
+      {
+        src: "/images/inventory-menu.webp",
+        alt: "Side menu with a Pending badge showing unsynced scans, a Reports submenu, Change Language and Logout, and the app version at the bottom.",
+      },
+      {
+        src: "/images/inventory-item.webp",
+        alt: "Item Information Search screen with a barcode icon and a Scan button.",
+      },
+    ],
+    /*
+     * Internal tool, not in a public store, so there are no store links.
+     * No impact metric: none has been confirmed.
+     */
+  },
 ];
 
 /** A case study earns a detail page once it has narrative content. */
