@@ -130,7 +130,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Warehouse staff count assets against a frozen stock document, scanning barcodes in places where the signal is poor or missing. The first version needed a live connection for every scan, so a dropped connection meant lost work, and each count was only as reliable as the network.",
     solution:
-      "An internal Flutter app that stores every scan on the device first and uploads it afterwards. Counters pick a division and a freeze document, scan items with the camera, and see each item's status the moment it is scanned. Discrepancy and scanned-item reports can be exported as PDF. The interface works in English and Arabic.",
+      "An internal Flutter app that stores every scan on the device first and uploads it afterwards. Counters pick a division and a freeze document, scan items with the camera, and see each item's status the moment it is scanned, tallied as pending, synced, duplicate, unknown, deleted asset or failed. Discrepancy and scanned-item reports can be exported as PDF. The interface works in English and Arabic.",
     architecture:
       "Feature-sliced Flutter with Riverpod for state. Scans land in a local Drift/SQLite database and move through a sync outbox: pending, in flight, acknowledged or failed. A sync engine uploads them in batches with backoff, from the scan screen and from a background task. Sign-in goes through the shared Aldrees identity package, with two-factor, so the app holds no login code of its own. A version gate checks for mandatory updates at launch.",
     challenges: [
@@ -147,6 +147,14 @@ export const caseStudies: CaseStudy[] = [
       {
         src: "/images/inventory-home.webp",
         alt: "Home screen titled Asset Inventory with two large blue tiles: Inventory and Item Information Search.",
+      },
+      {
+        src: "/images/inventory-select.webp",
+        alt: "Select inventory screen listing a freeze document with its branch and warehouse, and a Start scanning button. Assigned user numbers are blurred.",
+      },
+      {
+        src: "/images/inventory-scan.webp",
+        alt: "Scan screen showing the freeze document, the last sync time with a Sync now button, a total with pending, synced, duplicate, unknown, deleted-asset and failed counts, Scan and Enter Manually buttons, and one scanned barcode marked Unknown.",
       },
       {
         src: "/images/inventory-menu.webp",
