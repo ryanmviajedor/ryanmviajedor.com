@@ -137,7 +137,7 @@ export const caseStudies: CaseStudy[] = [
       "Making a scan safe the instant it happens: stored locally, owned by the counter who made it, and never dropped when the network is.",
       "Uploading in batches that can be retried without double-counting, with backoff when the server or network refuses.",
       "Keeping counts correct when the same freeze number exists in more than one division.",
-      "Moving from a bespoke login to the company-wide identity sign-in without breaking devices already in the field.",
+      "Replacing the app's own login with the company-wide Aldrees sign-in, without breaking devices already in the field.",
     ],
     screenshots: [
       {
