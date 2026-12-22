@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/ui/image";
+import Link from "@/components/site/link";
 
 import { Icon } from "@/components/site/icon";
 import { Button } from "@/components/ui/button";
@@ -90,7 +90,6 @@ export function Hero() {
               src="/images/ryan-portrait.jpg"
               alt={`${site.name}, ${site.longRole}, in a minimalist workspace.`}
               fill
-              sizes="(min-width: 1024px) 320px, 100vw"
               className="object-cover"
               priority
             />

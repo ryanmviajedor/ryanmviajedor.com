@@ -1,7 +1,5 @@
-"use client";
-
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/site/link";
+import { useLocation } from "@tanstack/react-router";
 
 import { Icon } from "@/components/site/icon";
 import { navItems, site } from "@/content/site";
@@ -9,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 /** Desktop nav. Active state comes from the route, not a hand-set attribute. */
 export function SiteNav() {
-  const pathname = usePathname();
+  const pathname = useLocation({ select: (l) => l.pathname });
 
   return (
     <nav aria-label="Main" className="hidden items-center gap-space-md md:flex">

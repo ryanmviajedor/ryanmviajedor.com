@@ -1,5 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Image } from "@/components/ui/image";
+import Link from "@/components/site/link";
 
 import { MobileNav } from "@/components/site/mobile-nav";
 import { SiteNav } from "@/components/site/site-nav";

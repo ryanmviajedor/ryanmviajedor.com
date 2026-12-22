@@ -1,18 +1,19 @@
 # ryanmviajedor
 
-Personal portfolio for Ryan Viajedor — Mobile Team Lead. Next.js 16 (App Router),
-React 19, TypeScript, Tailwind v4, shadcn/ui.
+Personal portfolio for Ryan Viajedor — Mobile Team Lead. TanStack Start (Vite + Nitro,
+prerendered), React 19, TypeScript, Tailwind v4, shadcn/ui.
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
+npm run build      # prerenders static pages to .output/ (Vercel preset on Vercel)
 ```
 
 ## Design system
 
 The design originates from a Stitch export, which ships a **Tailwind v3 JS config**.
 This project runs **Tailwind v4** (CSS-first), so the token set was translated into
-`@theme` in `src/app/globals.css`. Class names are unchanged from the mockup —
+`@theme` in `src/styles/globals.css`. Class names are unchanged from the mockup —
 `bg-surface-container-low`, `text-headline-lg`, `p-space-md`, `max-w-container-max`
 all resolve as they did, including per-size line-height, tracking, and weight.
 

@@ -1,0 +1,13 @@
+{
+  "name": "Ryan Viajedor — Mobile Team Lead & Architect",
+  "short_name": "Ryan Viajedor",
+  "description": "Mobile Team Lead specializing in Flutter, native Android & iOS, CI/CD, and production app delivery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f5",
+  "theme_color": "#fbf9f5",
+  "icons": [
+    { "src": "/icon.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/apple-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}

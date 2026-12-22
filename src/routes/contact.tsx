@@ -1,4 +1,5 @@
-import Image from "next/image";
+import { createFileRoute } from "@tanstack/react-router";
+import { Image } from "@/components/ui/image";
 
 import { Icon, type IconName } from "@/components/site/icon";
 import { Button } from "@/components/ui/button";
@@ -6,14 +7,20 @@ import { primaryChannels, socialChannels, type Channel } from "@/content/contact
 import { site } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-export const metadata = {
-  title: "Contact",
-  description:
-    "Get in touch about mobile engineering, architecture consulting, or team lead engagements. Based in Riyadh, working globally.",
-  alternates: { canonical: "/contact" },
-};
+import { pageHead } from "@/lib/seo";
 
-export default function ContactPage() {
+export const Route = createFileRoute("/contact")({
+  head: () =>
+    pageHead({
+      title: "Contact",
+      description:
+        "Get in touch about mobile engineering, architecture consulting, or team lead engagements. Based in Riyadh, working globally.",
+      path: "/contact",
+    }),
+  component: ContactPage,
+});
+
+function ContactPage() {
   return (
     <div className="flex w-full flex-col">
       {/* Hero */}
@@ -96,7 +103,6 @@ export default function ContactPage() {
                 src="/images/riyadh.jpg"
                 alt="A stylized map view of Riyadh showing modern towers and illuminated streets at dusk."
                 fill
-                sizes="(min-width: 1024px) 420px, 100vw"
                 className="object-cover"
               />
               <div className="absolute bottom-space-sm left-space-sm rounded bg-surface/90 px-space-xs py-space-3xs text-label-md font-semibold text-text-charcoal backdrop-blur-md">

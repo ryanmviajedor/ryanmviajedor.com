@@ -1,15 +1,12 @@
-import Link from "next/link";
+import Link from "@/components/site/link";
 
 import { Icon } from "@/components/site/icon";
 import { Button } from "@/components/ui/button";
 
-export const metadata = {
-  title: "Page not found",
-  robots: { index: false, follow: true },
-};
-
-export default function NotFound() {
+export function NotFound() {
   return (
+    <>
+      <meta name="robots" content="noindex, follow" />
     <section className="mx-auto flex max-w-container-max flex-col items-start px-gutter py-space-2xl">
       <span className="mb-space-xs text-label-md uppercase tracking-wider text-outline">
         404
@@ -33,5 +30,6 @@ export default function NotFound() {
         </Button>
       </div>
     </section>
+    </>
   );
 }

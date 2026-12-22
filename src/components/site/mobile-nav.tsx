@@ -1,8 +1,6 @@
-"use client";
-
 import { useState } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/site/link";
+import { useLocation } from "@tanstack/react-router";
 
 import { Icon } from "@/components/site/icon";
 import {
@@ -21,7 +19,7 @@ import { cn } from "@/lib/utils";
  */
 export function MobileNav() {
   const [open, setOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = useLocation({ select: (l) => l.pathname });
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
